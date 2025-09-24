@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabel Pola</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px;
+      background-color: #f0f0f0;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+      font-size: 5rem;
+    }
+
+    table {
+      border: 10px solid #8B4513;
+      border-collapse: collapse;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    }
+
+    td {
+      width: 60px;
+      height: 60px;
+      margin: 0;
+      padding: 0;
+    }
+
+    td.white {
+      background-color: #F5DEB3;
+    }
+
+    td.black {
+      background-color: #8B4513;
+    }
+
+    td:hover {
+      opacity: 0.8;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+    <div>
+        <h1>Chess Board</h1>
+    </div>
+  <script>
+    let table = document.createElement("table");
+
+    let tbody = document.createElement("tbody");
+    for (let row = 1; row <= 8; row++) {
+      let tr = document.createElement("tr");
+      for (let col = 1; col <= 8; col++) {
+        let td = document.createElement("td");
+        if (row % 2 === 1) {
+          if (col % 2 === 1) {
+            td.setAttribute("class", "black");
+          } else {
+            td.setAttribute("class", "white");
+          }
+        } else {
+          if (col % 2 === 0) {
+            td.setAttribute("class", "black");
+          } else {
+            td.setAttribute("class", "white");
+          }
+        }
+        tr.append(td);
+      }
+      tbody.append(tr);
+    }
+    table.append(tbody);
+    document.body.append(table);
+  </script>
+</body>
+</html>
